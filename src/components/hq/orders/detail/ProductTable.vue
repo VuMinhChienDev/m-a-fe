@@ -1,0 +1,146 @@
+<template>
+  <div class="card product-card">
+    <div class="card-title">
+      <span class="icon">📦</span>
+      Thông tin sản phẩm
+    </div>
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>Số thứ tự</th>
+          <th>Mã sản phẩm</th>
+          <th>Tên sản phẩm</th>
+          <th>Đơn giá bán</th>
+          <th>Số lượng</th>
+          <th>Đơn vị</th>
+          <th>Quy cách</th>
+          <th>Loại sản phẩm</th>
+          <th>Nhóm sản phẩm</th>
+          <th>Thuộc tính sản phẩm</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="(p, idx) in products" :key="p.id">
+          <td>{{ idx + 1 }}</td>
+          <td class="link">{{ p.code }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.salePrice.toLocaleString() }}đ</td>
+          <td>{{ p.quantity }}</td>
+          <td>{{ p.purchaseUnit }}</td>
+          <td>{{ p.spec }}</td>
+          <td><span class="badge blue">{{ p.productTypeName }}</span></td>
+          <td><span class="badge purple">{{ p.productGroupName }}</span></td>
+          <td><span class="badge green">{{ p.productAttributeName }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="summary-box">
+      <div>Tổng số lượng: <strong>{{ totalQuantity }} cái</strong></div>
+      <div class="total-amount">{{ totalAmount.toLocaleString() }}đ</div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { computed } from 'vue';
+
+const props = defineProps({
+  products: Array,
+  totalAmount: Number,
+  // totalQuantity: Number
+});
+
+const totalQuantity = computed(() =>
+  props.products?.reduce((sum, p) => sum + p.quantity, 0) ?? 0
+);
+</script>
+  
+  <style scoped>
+.product-card {
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(30, 41, 59, 0.04);
+  padding: 25px 24px;
+  margin-top: 20px;
+  background: #fff;
+  max-width: 100%;
+  width: 100%;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.product-table th {
+  background: #f9fafb;
+  font-weight: 600;
+  padding: 10px;
+  color: #333;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.product-table td {
+  padding: 10px;
+  border-bottom: 1px solid #f1f1f1;
+  text-align: center;
+  color: #333;
+}
+
+.link {
+  color: #1d4ed8;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.badge {
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.badge.blue {
+  background: #e0f0ff;
+  color: #2563eb;
+}
+
+.badge.purple {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+.badge.green {
+  background: #e6f9ed;
+  color: #16a34a;
+}
+
+.summary-box {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.total-amount {
+  color: #15803d;
+  font-size: 14px;
+  font-weight: 700;
+  margin-right: 20px;
+}
+  </style>

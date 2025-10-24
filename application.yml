@@ -1,0 +1,17 @@
+datasource:
+  driver-class-name: org.mariadb.jdbc.Driver
+  url: jdbc:mariadb://frans-db.c5smweakgdg6.ap-northeast-2.rds.amazonaws.com:3306/frans
+  username: root
+  password: x1company1234!
+
+  hikari:
+  maximum-pool-size: 20        # Giảm từ 50 xuống 20 (hiệu quả tài nguyên)
+    minimum-idle: 5
+  idle-timeout: 600000         # 10 phút (giữ nguyên)
+  max-lifetime: 1800000        # 30 phút (giữ nguyên)
+  connection-timeout: 60000    # Tăng từ 30 giây lên 60 giây
+  leak-detection-threshold: 60000  # Phát hiện rò rỉ kết nối (1 phút)
+  connection-test-query: SELECT 1  # Truy vấn kiểm tra kết nối
+  validation-timeout: 5000     # Thời gian chờ xác thực (5 giây)
+  keepalive-time: 30000        # Khoảng thời gian keepalive (30 giây)
+  register-mbeans: true        # Kích hoạt giám sát JMX
